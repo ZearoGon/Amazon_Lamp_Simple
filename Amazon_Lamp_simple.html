@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Store</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        .logo {
+            display: block;
+            margin: 0 auto 30px;
+            max-width: 200px;
+            height: auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .product {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        
+        .product-img {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+        
+        .product-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.4;
+            min-height: 44px;
+        }
+        
+        .product-brand {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 10px;
+        }
+        
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+            height: 63px;
+            overflow: hidden;
+            /* 使用标准CSS实现文本截断 */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            /* 为不支持-webkit-line-clamp的浏览器提供备用方案 */
+            text-overflow: ellipsis;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+        }
+        
+        .view-btn, .pay-btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: center;
+            flex: 1;
+        }
+        
+        .view-btn {
+            background-color: #FF9900;
+            color: white;
+        }
+        
+        .view-btn:hover {
+            background-color: #E68900;
+        }
+        
+        .pay-btn {
+            background-color: #FFD814;
+            color: #0F1111;
+            border: 1px solid #FCD200;
+        }
+        
+        .pay-btn:hover {
+            background-color: #F7CA00;
+        }
+        
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product {
+                padding: 15px;
+            }
+            
+            .product-img {
+                height: auto;
+                max-height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+            
+            .product-img {
+                height: auto;
+                max-height: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img class="logo" src="https://pub-0a572490f6274b44bf65d7f6e5da5a84.r2.dev/Amazon_logo.png" alt="Amazon Logo">
+    
+    <div class="products-grid">
+        <!-- Product 1 - Lastar LED Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.1.jpg" alt="Lastar LED Floor Lamp">
+            <div class="product-brand">Lastar</div>
+            <div class="product-title">Lastar LED Floor Lamp, Floor Lamps For Living Room with Remote Control & Touch Adjustable</div>
+            <div class="product-price">£34.99</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or home offices/studies. The adjustable brightness and color temperature, along with the remote control, make it ideal for reading, working, or as ambient lighting in multifunctional spaces.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/85pwEbH" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=1" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 2 - OUTON Solid Wooden Tripod Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.2.jpg" alt="OUTON Solid Wooden Tripod Floor Lamp">
+            <div class="product-brand">Outon</div>
+            <div class="product-title">OUTON Solid Wooden Tripod Floor Lamp, Bulb Included, Standing Lamp with Remote Control</div>
+            <div class="product-price">£51.43</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, or reading corners. The warm linen shade and wooden tripod base create a cozy and inviting atmosphere, making it great for relaxation areas.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/bT5yK5R" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=2" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 3 - MiniSun Black Wooden Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.3.jpg" alt="MiniSun Black Wooden Floor Lamp">
+            <div class="product-brand">MiniSun</div>
+            <div class="product-title">MiniSun Black Wooden Floor Lamp with Shelves, Home Décor & Improvement Essential</div>
+            <div class="product-price">£37.99</div>
+            <div class="product-description">Best for living rooms, bedrooms, or reading nooks where both lighting and small storage/display are needed. The built-in shelves make it practical for placing books, decorative items, or plants.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/aENs2ZR" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=3" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 4 - Keepsmile Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.4.jpg" alt="Keepsmile Floor Lamp">
+            <div class="product-brand">KeepSmile</div>
+            <div class="product-title">Keepsmile Floor Lamp, Super Bright Dimmable LED Lamps for Living Room</div>
+            <div class="product-price">£31.49</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or home offices where bright, adjustable lighting is needed. The flexible gooseneck design makes it ideal for reading, working, or crafting.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/ciWjaan" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=4" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 5 - EDISHINE Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.5.jpg" alt="EDISHINE Floor Lamp">
+            <div class="product-brand">Edishine</div>
+            <div class="product-title">EDISHINE Floor Lamp, Standing Lamp with Wrinkled Linen Lampshade</div>
+            <div class="product-price">£31.99</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, or reading corners, creating a warm and soft ambient light. Its fabric shade diffuses light gently, making it perfect for relaxation areas.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/c5dYVkj" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=5" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 6 - LAISU Industrial Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.6.jpg" alt="LAISU Industrial Floor Lamp">
+            <div class="product-brand">LAISU</div>
+            <div class="product-title">Floor Lamp, Industrial Floor Lamps Corner Lamp Rustic Farmhouse Standing Lamp</div>
+            <div class="product-price">£49.99</div>
+            <div class="product-description">Great for living rooms, bedrooms, or study areas, especially where targeted lighting is needed. Its adjustable metal shade makes it perfect for reading or task lighting in cozy corners.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/igsoMTr" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=6" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 7 - Aooshine Floor Lamps -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.7.jpg" alt="Aooshine Floor Lamps">
+            <div class="product-brand">Aooshine</div>
+            <div class="product-title">Aooshine Floor Lamps for Living Room, 64" Modern Floor Lamp with Remote Control</div>
+            <div class="product-price">£32.38</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, or offices, especially where soft ambient lighting is needed. The remote-controlled stepless dimming makes it perfect for creating different moods.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/8IY9142" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=7" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 8 - Govee LED Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.8.jpg" alt="Govee LED Floor Lamp">
+            <div class="product-brand">Govee</div>
+            <div class="product-title">Govee LED Floor Lamp, RGBIC Modern Corner Lamp, Smart Standing Lamp</div>
+            <div class="product-price">£59.99</div>
+            <div class="product-description">Perfect for living rooms, gaming rooms, bedrooms, or entertainment spaces. The smart RGBIC lighting with music sync and scene modes creates a dynamic and immersive atmosphere.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/0Z6EfOP" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=8" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 9 - DINGLILIGHTING Iron LED Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.9.jpg" alt="DINGLILIGHTING Iron LED Floor Lamp">
+            <div class="product-brand">Dinglighting</div>
+            <div class="product-title">DINGLILIGHTING Iron LED Floor Lamp 3000k Warm White Floor Light</div>
+            <div class="product-price">£51.99</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, home offices, or reading corners. The warm 3000K light provides soft, eye-friendly illumination, perfect for relaxing or reading.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/3Yj3kQF" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=9" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 10 - Lighting Collection Modern Arch Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.10.jpg" alt="Lighting Collection Modern Arch Floor Lamp">
+            <div class="product-brand">Lady house</div>
+            <div class="product-title">Lighting Collection Modern and Sleek 1 Light Rotary Arch Floor Lamp</div>
+            <div class="product-price">£39.00</div>
+            <div class="product-description">Perfect for living rooms, dining areas, or open-plan spaces, especially next to sofas or lounge chairs. The arching design makes it ideal for creating overhead lighting without ceiling fixtures.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/3LCyNYe" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=10" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 11 - LEPOWER Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.11.jpg" alt="LEPOWER Floor Lamp">
+            <div class="product-brand">LEPOWER</div>
+            <div class="product-title">LEPOWER Floor Lamp, 9W LED Standing Lamp with 5W Adjustable Reading Lights</div>
+            <div class="product-price">£42.49</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, or home offices where both ambient and task lighting are needed. The main lamp provides general illumination, while the adjustable side lights are perfect for reading.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/6aoLpQb" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=11" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 12 - Aanyhoh Arc Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.12.jpg" alt="Aanyhoh Arc Floor Lamp">
+            <div class="product-brand">Aanyhoh</div>
+            <div class="product-title">Arc Floor Lamp for Living Room, 25W Dimmable Standing Lamp with Remote Control</div>
+            <div class="product-price">£96.99</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or offices, especially next to sofas, reading chairs, or workspaces. The wide arc design allows overhead lighting without ceiling fixtures.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/6rCYZP5" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=12" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 13 - HOMCOM 3-Light Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.13.jpg" alt="HOMCOM 3-Light Floor Lamp">
+            <div class="product-brand">Homcom</div>
+            <div class="product-title">HOMCOM 3-Light Floor Lamp, 170cm Industrial Dimmable Standing Lamp</div>
+            <div class="product-price">£52.94</div>
+            <div class="product-description">Best for living rooms, bedrooms, dining areas, or home offices where a warm, ambient industrial vibe is desired. The multi-light design provides layered lighting, perfect for cozy corners.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/a9ce2sO" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=13" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 14 - TACAHE Minimalist Corner Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.14.jpg" alt="TACAHE Minimalist Corner Floor Lamp">
+            <div class="product-brand">Tacahe</div>
+            <div class="product-title">TACAHE Minimalist Corner Floor Lamp - 2700K-6500K Dimmable LED Night Light</div>
+            <div class="product-price">£69.99</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or entertainment areas, especially for mood or accent lighting. Works well in corners to create a soft, ambient glow without taking up much space.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/8uObf1H" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=14" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 15 - Depuley Gold LED Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.15.jpg" alt="Depuley Gold LED Floor Lamp">
+            <div class="product-brand">Depuley</div>
+            <div class="product-title">Depuley Gold LED Floor Lamp with Frosted Glass Globe, 3000K Warm White</div>
+            <div class="product-price">£66.99</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or stylish home offices, adding a touch of elegance and soft ambient light. The frosted glass globe diffuses warm 3000K light.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/7rc5A75" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=15" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 16 - GyroVu Torchiere Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.16.jpg" alt="GyroVu Torchiere Floor Lamp">
+            <div class="product-brand">GyroVu</div>
+            <div class="product-title">GyroVu Torchiere Floor Lamp for Living Room, LED Standing Reading Light</div>
+            <div class="product-price">£49.99</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, home offices, or reading corners. The upward-facing glass shade provides soft ambient lighting that brightens the whole room without being harsh.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/irAB5cj" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=16" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 17 - Depuley 2 Head Parent and Child Floor Reading Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.17.jpg" alt="Depuley 2 Head Parent and Child Floor Reading Lamp">
+            <div class="product-brand">Depuley</div>
+            <div class="product-title">Depuley 2 Head Parent and Child Floor Reading Lamp, 3000k Gold Iron Standard Lamp</div>
+            <div class="product-price">£79.99</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or reading corners, offering both ambient lighting (top lamp) and focused task lighting (side reading lamp). Great for cozy spaces where multiple lighting needs are combined.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/6X4Lmod" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=17" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 18 - Osasy Vintage Arc Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.18.jpg" alt="Osasy Vintage Arc Floor Lamp">
+            <div class="product-brand">Osay</div>
+            <div class="product-title">Floor lamp, Osasy Vintage Arc Floor Lamp, Retro Floor Lamps in Black-Golden</div>
+            <div class="product-price">£69.88</div>
+            <div class="product-description">Perfect for living rooms, lounges, or reading areas, especially near sofas or accent chairs. The adjustable arc design provides focused lighting while adding a decorative statement.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/7L4Sh5B" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=18" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 19 - Qingmiao Floor Lamp -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.19.jpg" alt="Qingmiao Floor Lamp">
+            <div class="product-brand">Qingmiao</div>
+            <div class="product-title">Floor Lamp, Floor Lamps for Living Room, Black Standing Lamp with Fabric Lampshade</div>
+            <div class="product-price">£63.64</div>
+            <div class="product-description">Ideal for living rooms, bedrooms, or home offices, providing soft ambient lighting with adjustable color temperatures. The simple and versatile design makes it perfect for a cozy reading nook.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/7BfNErM" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=19" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+        
+        <!-- Product 20 - EDISHINE LED Floor Lamps with Shelves -->
+        <div class="product">
+            <img class="product-img" src="https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.20.jpg" alt="EDISHINE LED Floor Lamps with Shelves">
+            <div class="product-brand">Edishine</div>
+            <div class="product-title">EDISHINE LED Floor Lamps with Shelves, 4 Layers Wood Dimmable Standing Lamp</div>
+            <div class="product-price">£62.99</div>
+            <div class="product-description">Perfect for living rooms, bedrooms, or home offices, especially for corners that need both lighting and extra storage or display space. Ideal for showcasing decorative items like plants, books, or small accessories.</div>
+            <div class="product-actions">
+                <a class="view-btn" href="https://amzn.eu/d/5n0Pv2w" target="_blank" rel="noopener noreferrer">View Product</a>
+                <a class="pay-btn" href="payment_simple.html?productId=20" target="_blank" rel="noopener noreferrer">Buy Now</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 为每个产品卡片添加点击事件
+        document.addEventListener('DOMContentLoaded', function() {
+            const products = document.querySelectorAll('.product');
+            
+            products.forEach((product, index) => {
+                // 获取该产品的链接
+                const viewLink = product.querySelector('.view-btn').href;
+                
+                // 为产品卡片添加点击事件
+                product.addEventListener('click', function(e) {
+                    // 防止点击按钮时触发卡片点击
+                    if (!e.target.classList.contains('pay-btn') && !e.target.classList.contains('view-btn')) {
+                        window.open(viewLink, '_blank');
+                    }
+                });
+                
+                // 为图片添加点击事件
+                const img = product.querySelector('.product-img');
+                img.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    window.open(viewLink, '_blank');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

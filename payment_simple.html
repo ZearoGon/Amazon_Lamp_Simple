@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Amazon Payment Simulation</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .page {
+            display: none;
+        }
+        .active {
+            display: block;
+        }
+        .price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            text-align: right;
+            margin: 10px 0;
+        }
+        .price-box {
+            border: 1px solid #ddd;
+            padding: 5px;
+            display: inline-block;
+        }
+        .vat-text {
+            font-size: 12px;
+            color: #777;
+        }
+        .button {
+            background-color: #FF9900;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .secondary-button {
+            background-color: #cfe2f3;
+            color: #333;
+        }
+        .product-info {
+            margin: 20px 0;
+        }
+        .delivery-info {
+            margin: 10px 0;
+            color: #555;
+        }
+        .feature-list {
+            margin: 20px 0;
+        }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            color: #555;
+        }
+        .feature-icon {
+            margin-right: 10px;
+            width: 24px;
+            height: 24px;
+            background-color: #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .basket-header {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .success-message {
+            background-color: #e8f5e9;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .product-row {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 10px 0;
+        }
+        .product-details {
+            flex-grow: 1;
+        }
+        .product-title {
+            font-weight: bold;
+        }
+        .product-subtitle {
+            font-size: 12px;
+            color: #777;
+        }
+        .quantity-selector {
+            width: 50px;
+            padding: 5px;
+            margin: 0 10px;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th {
+            text-align: left;
+            padding: 10px;
+        }
+        .table td {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .radio-group {
+            margin-bottom: 15px;
+        }
+        .radio-label {
+            margin-right: 20px;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+        .payment-method {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .payment-method.selected {
+            background-color: #f5f5f5;
+        }
+        .payment-icons {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .payment-icon {
+            margin-right: 10px;
+            height: 24px;
+        }
+        .info-text {
+            font-size: 12px;
+            color: #777;
+            margin: 10px 0;
+        }
+        .confirmation-header {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .confirmation-message {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .signature {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .emoji {
+            font-size: 24px;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+<!-- Page 1: Product Page -->
+<div class="page active" id="page1">
+<div class="price" style="display: flex; justify-content: space-between; align-items: flex-start;">
+<div style="text-align: left;">
+<span>Price</span><br/>
+<span class="vat-text">VAT included</span>
+</div>
+<div>
+<span class="price-box">£34.99</span>
+</div>
+</div>
+<button class="button" id="addToBasketBtn">Add to basket</button>
+<div class="delivery-info">
+                Free delivery 3 - 5 days
+            </div>
+<div class="feature-list">
+<div class="feature-item">
+<div class="feature-icon">🛡️</div>
+<div>Buy risk-free online</div>
+</div>
+<div class="feature-item">
+<div class="feature-icon">🚚</div>
+<div>Free delivery on all orders</div>
+</div>
+<div class="feature-item">
+<div class="feature-icon">30</div>
+<div>30-Day Money Back Guarantee</div>
+</div>
+<div class="feature-item">
+<div class="feature-icon">👍</div>
+<div>All available products are currently in stock</div>
+</div>
+</div>
+</div>
+<!-- Page 2: Basket -->
+<div class="page" id="page2">
+<div class="basket-header">Basket</div>
+<div class="success-message">
+<span>✓</span> <span id="successProductName"></span>
+</div>
+<h3>Selected items</h3>
+<div class="product-row">
+<div class="product-details">
+<div class="product-title" id="productName">Lastar LED Floor Lamp</div>
+<div class="product-subtitle">Perfect for living rooms, bedrooms, or home offices</div>
+<div>Premium quality floor lamp with remote control</div>
+</div>
+<select class="quantity-selector">
+<option value="1">1</option>
+</select>
+<div class="price" id="productPrice">£34.99</div>
+</div>
+<div style="text-align: right; margin: 20px 0;">
+<div style="margin: 10px 0;">
+<span>Subtotal</span>
+<span id="subtotalPrice" style="margin-left: 20px;">£34.99</span>
+</div>
+<div style="margin: 10px 0;">
+<span>Shipping:</span>
+<span style="margin-left: 20px;">£0.00</span>
+</div>
+<div style="margin: 20px 0; font-weight: bold; font-size: 18px;">
+<span>Total price</span>
+<span id="totalPrice" style="margin-left: 20px;">£34.99</span>
+</div>
+<div style="font-size: 12px; color: #777;">VAT included</div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 20px;">
+<button class="button secondary-button" id="backToProduct" style="width: auto;">Back to product</button>
+<button class="button" id="checkoutBtn" style="width: auto;">Checkout</button>
+</div>
+</div>
+<!-- Page 3: Customer Info -->
+<div class="page" id="page3">
+<h2>New customer</h2>
+<p>Please fill in all * required fields.</p>
+<form id="customerInfoForm">
+<div class="form-group">
+<label for="title">Title</label>
+<select id="title" name="title">
+<option value="Ms.">Ms.</option>
+<option value="Mr.">Mr.</option>
+<option value="Dr.">Dr.</option>
+</select>
+</div>
+<div class="form-group">
+<label class="required" for="firstName">First name</label>
+<input id="firstName" name="firstName" required="" type="text"/>
+<div class="error-message" id="firstNameError" style="color: red; display: none;">First name is required</div>
+</div>
+<div class="form-group">
+<label class="required" for="lastName">Last name</label>
+<input id="lastName" name="lastName" required="" type="text"/>
+<div class="error-message" id="lastNameError" style="color: red; display: none;">Last name is required</div>
+</div>
+<div class="form-group">
+<label class="required" for="address">Street name &amp; number</label>
+<input id="address" name="address" required="" type="text" value="29 Buccleuch Place"/>
+</div>
+<div class="form-group">
+<label class="required" for="postcode">Postcode</label>
+<input id="postcode" name="postcode" required="" type="text" value="EH8 9JS"/>
+</div>
+<div class="form-group">
+<label class="required" for="city">City</label>
+<input id="city" name="city" required="" type="text" value="Edinburgh"/>
+</div>
+<div class="form-group">
+<label class="required" for="country">Country</label>
+<select id="country" name="country" required="">
+<option value="United Kingdom">United Kingdom</option>
+<option value="The Netherlands">The Netherlands</option>
+</select>
+</div>
+<div class="form-group">
+<label for="phone">Telephone number (optional)</label>
+<input id="phone" name="phone" type="tel"/>
+</div>
+<div class="form-group">
+<label class="required" for="email">Email</label>
+<input id="email" name="email" required="" type="email"/>
+<div class="error-message" id="emailError" style="color: red; display: none;">Email is required</div>
+</div>
+<button class="button" id="choosePaymentBtn" type="button">Order and Pay</button>
+</form>
+</div>
+<!-- Page 4: Payment Method -->
+
+<!-- Page 5: Confirmation -->
+<div class="page" id="page4">
+<div class="header">
+<div class="logo" style="text-align: center;">
+<img alt="Amazon Logo" src="https://pub-0a572490f6274b44bf65d7f6e5da5a84.r2.dev/Amazon_logo.png" style="height: 80px;"/>
+</div>
+<div style="display: flex; justify-content: space-around; margin-top: 20px;">
+<div>Best Sellers</div>
+<div>Today's Deals</div>
+<div>Customer Service</div>
+<div>Returns &amp; Orders</div>
+</div>
+</div>
+<div class="confirmation-header">
+                Hi <span id="customerName">Customer</span>!
+            </div>
+<div class="confirmation-message">
+                Thanks for your order! This is your confirmation message. We'll be in touch soon to let you know 
+                when your order has been shipped. Below is your order info.<br/>
+                Love,<br/>
+                Amazon Team
+            </div>
+<div style="border: 1px solid #ddd; padding: 15px; margin: 20px 0; border-radius: 4px;">
+<div class="product-details">
+<div class="product-title" id="confirmProductName">Lastar LED Floor Lamp</div>
+<div class="product-subtitle">Perfect for living rooms, bedrooms, or home offices</div>
+</div>
+</div>
+<div class="signature">
+<span class="emoji">✌️</span>
+<span class="emoji">😊</span>
+</div>
+</div>
+</div>
+<script>
+        // 商品数据库 - Amazon Floor Lamps
+        const productsDB = [
+            {
+                id: 1,
+                name: "Lastar LED Floor Lamp",
+                brand: "Lastar",
+                price: "34.99",
+                description: "Perfect for living rooms, bedrooms, or home offices",
+                productLink: "https://amzn.eu/d/85pwEbH",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.1.jpg"
+            },
+            {
+                id: 2,
+                name: "OUTON Solid Wooden Tripod Floor Lamp",
+                brand: "Outon",
+                price: "51.43",
+                description: "Ideal for living rooms, bedrooms, or reading corners",
+                productLink: "https://amzn.eu/d/bT5yK5R",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.2.jpg"
+            },
+            {
+                id: 3,
+                name: "MiniSun Black Wooden Floor Lamp with Shelves",
+                brand: "MiniSun",
+                price: "37.99",
+                description: "Best for living rooms, bedrooms, or reading nooks",
+                productLink: "https://amzn.eu/d/aENs2ZR",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.3.jpg"
+            },
+            {
+                id: 4,
+                name: "Keepsmile Floor Lamp",
+                brand: "KeepSmile",
+                price: "31.49",
+                description: "Perfect for living rooms, bedrooms, or home offices",
+                productLink: "https://amzn.eu/d/ciWjaan",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.4.jpg"
+            },
+            {
+                id: 5,
+                name: "EDISHINE Floor Lamp",
+                brand: "Edishine",
+                price: "31.99",
+                description: "Ideal for living rooms, bedrooms, or reading corners",
+                productLink: "https://amzn.eu/d/c5dYVkj",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.5.jpg"
+            },
+            {
+                id: 6,
+                name: "Floor Lamp, Industrial Floor Lamps",
+                brand: "LAISU",
+                price: "49.99",
+                description: "Great for living rooms, bedrooms, or study areas",
+                productLink: "https://amzn.eu/d/igsoMTr",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.6.jpg"
+            },
+            {
+                id: 7,
+                name: "Aooshine Floor Lamps for Living Room",
+                brand: "Aooshine",
+                price: "32.38",
+                description: "Ideal for living rooms, bedrooms, or offices",
+                productLink: "https://amzn.eu/d/8IY9142",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.7.jpg"
+            },
+            {
+                id: 8,
+                name: "Govee LED Floor Lamp",
+                brand: "Govee",
+                price: "59.99",
+                description: "Perfect for living rooms, gaming rooms, bedrooms",
+                productLink: "https://amzn.eu/d/0Z6EfOP",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.8.jpg"
+            },
+            {
+                id: 9,
+                name: "DINGLILIGHTING Iron led Floor Lamp",
+                brand: "Dinglighting",
+                price: "51.99",
+                description: "Ideal for living rooms, bedrooms, home offices",
+                productLink: "https://amzn.eu/d/3Yj3kQF",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.9.jpg"
+            },
+            {
+                id: 10,
+                name: "Lighting Collection Modern Arch Floor Lamp",
+                brand: "Lady house",
+                price: "39.00",
+                description: "Perfect for living rooms, dining areas, or open-plan spaces",
+                productLink: "https://amzn.eu/d/3LCyNYe",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.10.jpg"
+            },
+            {
+                id: 11,
+                name: "LEPOWER Floor Lamp",
+                brand: "LEPOWER",
+                price: "42.49",
+                description: "Ideal for living rooms, bedrooms, or home offices",
+                productLink: "https://amzn.eu/d/6aoLpQb",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.11.jpg"
+            },
+            {
+                id: 12,
+                name: "Arc Floor Lamp for Living Room",
+                brand: "Aanyhoh",
+                price: "96.99",
+                description: "Perfect for living rooms, bedrooms, or offices",
+                productLink: "https://amzn.eu/d/6rCYZP5",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.12.jpg"
+            },
+            {
+                id: 13,
+                name: "HOMCOM 3-Light Floor Lamp",
+                brand: "Homcom",
+                price: "52.94",
+                description: "Best for living rooms, bedrooms, dining areas",
+                productLink: "https://amzn.eu/d/a9ce2sO",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.13.jpg"
+            },
+            {
+                id: 14,
+                name: "TACAHE Minimalist Corner Floor Lamp",
+                brand: "Tacahe",
+                price: "69.99",
+                description: "Perfect for living rooms, bedrooms, or entertainment areas",
+                productLink: "https://amzn.eu/d/8uObf1H",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.14.jpg"
+            },
+            {
+                id: 15,
+                name: "Depuley Gold LED Floor Lamp",
+                brand: "Depuley",
+                price: "66.99",
+                description: "Perfect for living rooms, bedrooms, or stylish home offices",
+                productLink: "https://amzn.eu/d/7rc5A75",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.15.jpg"
+            },
+            {
+                id: 16,
+                name: "GyroVu Torchiere Floor Lamp",
+                brand: "GyroVu",
+                price: "49.99",
+                description: "Ideal for living rooms, bedrooms, home offices",
+                productLink: "https://amzn.eu/d/irAB5cj",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.16.jpg"
+            },
+            {
+                id: 17,
+                name: "Depuley 2 Head Floor Reading Lamp",
+                brand: "Depuley",
+                price: "79.99",
+                description: "Perfect for living rooms, bedrooms, or reading corners",
+                productLink: "https://amzn.eu/d/6X4Lmod",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.17.jpg"
+            },
+            {
+                id: 18,
+                name: "Floor lamp, Osasy Vintage Arc Floor Lamp",
+                brand: "Osay",
+                price: "69.88",
+                description: "Perfect for living rooms, lounges, or reading areas",
+                productLink: "https://amzn.eu/d/7L4Sh5B",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.18.jpg"
+            },
+            {
+                id: 19,
+                name: "Floor Lamp, Black Standing Lamp",
+                brand: "Qingmiao",
+                price: "63.64",
+                description: "Ideal for living rooms, bedrooms, or home offices",
+                productLink: "https://amzn.eu/d/7BfNErM",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.19.jpg"
+            },
+            {
+                id: 20,
+                name: "EDISHINE LED Floor Lamps with Shelves",
+                brand: "Edishine",
+                price: "62.99",
+                description: "Perfect for living rooms, bedrooms, or home offices",
+                productLink: "https://amzn.eu/d/5n0Pv2w",
+                pictureLink: "https://pub-8f87ede57dbd4a4c8246897d5cbd8631.r2.dev/No.20.jpg"
+            }
+        ];
+        
+        // 从URL获取产品ID
+        function getProductIdFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = parseInt(urlParams.get('productId')) || 1; // 默认为第一个产品
+            return productId;
+        }
+        
+        // 获取当前产品数据
+        function getCurrentProductData() {
+            const productId = getProductIdFromUrl();
+            return productsDB.find(p => p.id === productId) || productsDB[0]; // 如果找不到，返回第一个产品
+        }
+        
+        // 用当前产品信息填充页面
+        function populateProductInfo() {
+            const product = getCurrentProductData();
+            
+            // 存储产品数据
+            storeData.productPrice = '£' + product.price;
+            storeData.productName = product.name;
+            storeData.productDescription = product.description;
+            storeData.productImage = product.pictureLink;
+            storeData.brand = product.brand;
+            
+            // 页面1：更新价格
+            document.querySelector('.price-box').textContent = '£' + product.price;
+            
+            // 所有产品名称
+            const productNameElements = document.querySelectorAll('.product-title');
+            productNameElements.forEach(el => {
+                el.textContent = product.name;
+            });
+            
+            // 产品描述
+            const productSubtitleElements = document.querySelectorAll('.product-subtitle');
+            productSubtitleElements.forEach(el => {
+                el.textContent = product.description;
+            });
+            
+            // 价格显示
+            const priceElements = document.querySelectorAll('#productPrice');
+            priceElements.forEach(el => {
+                el.textContent = '£' + product.price;
+            });
+            
+            // 页面2：购物车小计和总价
+            const subtotalElement = document.querySelector('#subtotalPrice');
+            if (subtotalElement) subtotalElement.textContent = '£' + product.price;
+            
+            const totalPriceElement = document.querySelector('#totalPrice');
+            if (totalPriceElement) totalPriceElement.textContent = '£' + product.price;
+            
+            // 更新页面标题
+            document.title = product.name + " - Checkout";
+            
+            // 更新页面2的成功消息
+            const successMessage = document.querySelector('#successProductName');
+            if (successMessage) {
+                successMessage.textContent = product.name + ' has been added to your basket.';
+            }
+        }
+        
+        // Store data that needs to be passed between pages
+        const storeData = {
+            productPrice: '£34.99',
+            productName: 'Lastar LED Floor Lamp',
+            productDescription: 'Perfect for living rooms, bedrooms, or home offices',
+            productImage: '',
+            brand: 'Lastar',
+            customerName: 'Customer'
+        };
+        
+        // 页面切换函数
+        function goToNextPage(currentPageNum) {
+            const currentPage = document.getElementById('page' + currentPageNum);
+            const nextPage = document.getElementById('page' + (currentPageNum + 1));
+            
+            if (currentPage && nextPage) {
+                // 特殊处理页面3的表单验证
+                if (currentPageNum === 3) {
+                    // 验证必填字段
+                    const firstName = document.getElementById('firstName').value.trim();
+                    const lastName = document.getElementById('lastName').value.trim();
+                    const email = document.getElementById('email').value.trim();
+                    
+                    // 隐藏所有错误信息
+                    document.getElementById('firstNameError').style.display = 'none';
+                    document.getElementById('lastNameError').style.display = 'none';
+                    document.getElementById('emailError').style.display = 'none';
+                    
+                    // 检查必填字段
+                    let isValid = true;
+                    if (firstName === '') {
+                        document.getElementById('firstNameError').style.display = 'block';
+                        isValid = false;
+                    }
+                    
+                    if (lastName === '') {
+                        document.getElementById('lastNameError').style.display = 'block';
+                        isValid = false;
+                    }
+                    
+                    if (email === '') {
+                        document.getElementById('emailError').style.display = 'block';
+                        isValid = false;
+                    }
+                    
+                    if (!isValid) {
+                        return; // 阻止继续到下一页
+                    }
+                    
+                    // 保存用户名
+                    storeData.customerName = firstName + (lastName ? ' ' + lastName : '');
+
+                    // ✅ 新增：更新确认页面的用户信息和产品信息
+                    document.getElementById('customerName').textContent = storeData.customerName;
+                    document.getElementById('confirmProductName').textContent = storeData.productName;
+                    const confirmSubtitle = document.querySelector('#page4 .product-subtitle');
+                    if (confirmSubtitle) {
+                        confirmSubtitle.textContent = storeData.productDescription;
+                    }
+                }
+                
+                currentPage.classList.remove('active');
+                nextPage.classList.add('active');
+                
+                // 特殊处理
+                if (currentPageNum === 1) {
+                    // 从页面1到页面2更新产品价格
+                    document.getElementById('productPrice').textContent = storeData.productPrice;
+                    document.getElementById('subtotalPrice').textContent = storeData.productPrice;
+                    document.getElementById('totalPrice').textContent = storeData.productPrice;
+                }
+            }
+        }
+        
+        // 页面返回函数
+        function goToPreviousPage(currentPageNum) {
+            const currentPage = document.getElementById('page' + currentPageNum);
+            const previousPage = document.getElementById('page' + (currentPageNum - 1));
+            
+            if (currentPage && previousPage) {
+                currentPage.classList.remove('active');
+                previousPage.classList.add('active');
+            }
+        }
+        
+        // 页面加载时填充产品信息
+        window.addEventListener('DOMContentLoaded', function() {
+            populateProductInfo();
+        });
+        
+        // 向前导航按钮
+        document.getElementById('addToBasketBtn').addEventListener('click', function() {
+            goToNextPage(1);
+        });
+        
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            goToNextPage(2);
+        });
+        
+        document.getElementById('choosePaymentBtn').addEventListener('click', function() {
+            goToNextPage(3);
+        });
+        
+        document.getElementById('reviewOrderBtn').addEventListener('click', function() {
+            goToNextPage(3);
+        });
+        
+        // 向后导航按钮
+        document.getElementById('backToProduct').addEventListener('click', function() {
+            goToPreviousPage(2);
+        });
+        
+        document.getElementById('backToCustomer').addEventListener('click', function() {
+            goToPreviousPage(3);
+        });
+        
+        // Form validation (basic example)
+        document.getElementById('customerInfoForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            // Add form validation logic here
+        });
+    </script>
+</body>
+</html>
